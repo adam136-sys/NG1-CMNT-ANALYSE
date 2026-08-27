@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NG1 CMNT ANALYSE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="red">NG1</span> CMNT <span>ANALYSE</span></div>
+  <div class="badge">ESPORTS ANALYZER</div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">NG1 ESPORTS</p>
+      <h1>CMNT <span>ANALYSE</span></h1>
+      <p class="sub">Analyse tes résultats de matchs, équipes et joueurs dans une interface simple et rapide.</p>
+    </div>
+    <div class="hero-mark">NG1</div>
+  </section>
+
+  <section class="panel controls">
+    <h2>⚙ CONFIGURATION</h2>
+    <div class="control-grid">
+      <label>Background Color<input id="bgColor" type="color" value="#070707"></label>
+      <label>Tables Text Color<input id="textColor" type="color" value="#ffffff"></label>
+      <label>Header + MVP Color<input id="accentColor" type="color" value="#e50914"></label>
+      <label>Table Background<input id="tableColor" type="color" value="#111111"></label>
+    </div>
+    <div class="actions">
+      <label class="file-btn">📁 Upload Match Results File
+        <input id="fileInput" type="file" accept=".csv,.txt,.json">
+      </label>
+      <button id="sampleBtn">＋ Load Sample</button>
+      <button id="clearBtn" class="dark">✕ Clear</button>
+    </div>
+    <p id="fileStatus" class="status">No file loaded.</p>
+  </section>
+
+  <section class="stats">
+    <div><b id="teamCount">0</b><span>TEAMS</span></div>
+    <div><b id="playerCount">0</b><span>PLAYERS</span></div>
+    <div><b id="totalKills">0</b><span>TOTAL KILLS</span></div>
+    <div><b id="totalPoints">0</b><span>TOTAL POINTS</span></div>
+  </section>
+
+  <section class="panel table-panel">
+    <div class="section-title"><h2>🏆 TEAMS</h2><button onclick="copyTable('teamsTable')">📋 COPY TEAMS</button></div>
+    <div class="table-wrap">
+      <table id="teamsTable">
+        <thead><tr><th>RANK</th><th>TEAM</th><th>KILLS</th><th>PLACEMENT</th><th>POINTS</th><th>BOOYAH</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel table-panel">
+    <div class="section-title"><h2>👤 PLAYERS</h2><button onclick="copyTable('playersTable')">📋 COPY PLAYERS</button></div>
+    <div class="table-wrap">
+      <table id="playersTable">
+        <thead><tr><th>RANK</th><th>NAME</th><th>TEAM</th><th>KILLS</th><th>DAMAGE</th><th>STATUS</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel logos">
+    <div class="section-title"><h2>🧩 TEAM LOGOS</h2></div>
+    <div id="logoGrid" class="logo-grid"></div>
+  </section>
+
+  <section class="panel export-panel">
+    <h2>📤 EXPORT</h2>
+    <div class="actions">
+      <button onclick="downloadCSV()">⬇ Download CSV</button>
+      <button onclick="window.print()">🖨 Print / PDF</button>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 NG1 CMNT ANALYSE · ESPORTS TOURNAMENT TOOLS</footer>
+<script src="script.js"></script>
+</body>
+</html>
